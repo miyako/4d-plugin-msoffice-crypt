@@ -552,7 +552,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn("ref: ${{ needs.version.outputs.tag }}", self.build)
 
     def test_publication_waits_for_required_checks(self):
-        self.assertIn("needs: [version, build-windows]", self.build)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", self.build)
         self.assertIn("group: release-publication\n  cancel-in-progress: false", self.build)
         publish = self.build.index("release.py publish")
         for gate in ("release.py preflight", "verify windows dependencies", "verify universal binary",
